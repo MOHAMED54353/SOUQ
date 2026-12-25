@@ -1,0 +1,92 @@
+.promo-banner {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    min-height: 320px;
+    padding: clamp(1.5rem, 5vw, 4rem);
+    border-radius: 24px;
+    background: var(--primary);
+}
+
+.promo-banner::before {
+    content: "";
+    position: absolute;
+    top: -35%;
+    right: -8%;
+    z-index: -1;
+    width: 460px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--background);
+    opacity: 0.35;
+}
+
+.promo-banner::after {
+    content: "";
+    position: absolute;
+    bottom: -70px;
+    right: 30%;
+    z-index: -1;
+    width: 180px;
+    aspect-ratio: 1;
+    border: 24px solid var(--accent);
+    border-radius: 50%;
+    opacity: 0.8;
+}
+
+.promo-banner__content {
+    max-width: 30rem;
+}
+
+.promo-banner h2 {
+    margin: 1rem 0 0.75rem;
+    font-size: clamp(1.75rem, 3.5vw, 2.6rem);
+}
+
+.promo-banner p {
+    margin-bottom: 1.5rem;
+}
+
+.promo-banner__btn {
+    --bs-btn-color: var(--soft-white);
+    --bs-btn-bg: var(--text);
+    --bs-btn-border-color: var(--text);
+    --bs-btn-hover-color: var(--soft-white);
+    --bs-btn-hover-bg: var(--hover);
+    --bs-btn-hover-border-color: var(--hover);
+    --bs-btn-active-color: var(--soft-white);
+    --bs-btn-active-bg: var(--hover);
+    --bs-btn-active-border-color: var(--hover);
+}
+
+.promo-banner__btn svg {
+    transition: transform 0.25s ease;
+}
+
+.promo-banner__btn:hover svg {
+    transform: translateX(4px);
+}
+
+.promo-banner__image {
+    width: 40%;
+    max-height: 300px;
+    object-fit: contain;
+}
+
+@media (max-width: 767.98px) {
+    .promo-banner__image {
+        display: none;
+    }
+
+    .promo-banner::before {
+        width: 280px;
+    }
+
+    .promo-banner::after {
+        right: -60px;
+    }
+}

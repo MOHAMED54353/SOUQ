@@ -1,0 +1,14 @@
+.Toastify {
+    --toastify-font-family: var(--font);
+    --toastify-text-color-light: var(--text);
+    --toastify-icon-color-success: var(--hover);
+    --toastify-color-progress-success: var(--secondary);
+    --toastify-icon-color-error: var(--danger);
+    --toastify-color-progress-error: var(--danger);
+    
+}
+
+.Toastify__toast {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}

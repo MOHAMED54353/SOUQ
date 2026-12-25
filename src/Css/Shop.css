@@ -1,0 +1,54 @@
+.shop__header {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding-block: 2.5rem;
+    background: var(--primary-soft);
+}
+
+.shop__header::after {
+    content: "";
+    position: absolute;
+    top: -100px;
+    right: 8%;
+    z-index: -1;
+    width: 240px;
+    height: 240px;
+    border: 28px solid var(--primary);
+    border-radius: 50%;
+    opacity: 0.25;
+}
+
+.shop__header p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.shop__filters {
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+}
+
+.shop__group {
+    margin-bottom: 1.5rem;
+}
+
+.shop__group legend {
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.shop__toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.shop__sort {
+    width: auto;
+    margin-left: auto;
+}

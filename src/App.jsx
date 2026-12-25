@@ -1,0 +1,45 @@
+import { Routes, Route } from "react-router-dom";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Slide, ToastContainer } from "react-toastify";
+import { AuthProvider } from "./context/AuthContext";
+import Default from "./Layout/Default";
+
+import Home from "./Pages/Home";
+import Shop from "./Pages/Shop";
+import Register from "./Pages/Register";
+import Login from "./Pages/Login";
+import Cart from "./Pages/Cart";
+import Wishlist from "./Pages/Wishlist";
+
+import "./Css/Toast.css";
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: { staleTime: 5 * 60 * 1000, refetchOnWindowFocus: false },
+  },
+});
+
+function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <AuthProvider>
+        <ToastContainer position="top-center" autoClose={3000} transition={Slide} newestOnTop />
+        <Routes>
+          <Route element={<Default />}>
+            <Route path="/" element={<Home />} />
+            <Route path="/shop" element={<Shop />} />
+            <Route path="/new-arrivals" element={<Shop title="New Arrivals" defaultSort="newest" />} />
+            <Route path="/best-sellers" element={<Shop title="Best Sellers" defaultSort="best-selling" />} />
+            <Route path="/search" element={<Shop title="Search" />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/wishlist" element={<Wishlist />} />
+          </Route>
+        </Routes>
+      </AuthProvider>
+    </QueryClientProvider>
+  );
+}
+
+export default App;
