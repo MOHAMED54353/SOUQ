@@ -7,6 +7,8 @@ import ShopFilters from "../Components/ShopFilters";
 import { getAllProducts } from "../api/productService";
 import { getErrorMessage } from "../api/api";
 import "../Css/Shop.css";
+
+
 const PER_PAGE = 12;
 const finalPrice = (product) => product.priceAfterDiscount ?? product.price;
 const SORTS = {
