@@ -6,6 +6,8 @@ import Default from "./Layout/Default";
 
 import Home from "./Pages/Home";
 import Shop from "./Pages/Shop";
+import Category from "./Pages/Category";
+import About from "./Pages/About";
 import Register from "./Pages/Register";
 import Login from "./Pages/Login";
 import Cart from "./Pages/Cart";
@@ -28,6 +30,8 @@ function App() {
           <Route element={<Default />}>
             <Route path="/" element={<Home />} />
             <Route path="/shop" element={<Shop />} />
+            <Route path="/categories" element={<Category />} />
+            <Route path="/about" element={<About />} />
             <Route path="/new-arrivals" element={<Shop title="New Arrivals" defaultSort="newest" />} />
             <Route path="/best-sellers" element={<Shop title="Best Sellers" defaultSort="best-selling" />} />
             <Route path="/search" element={<Shop title="Search" />} />

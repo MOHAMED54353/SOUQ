@@ -1,0 +1,128 @@
+.about {
+    background: var(--soft-white);
+}
+
+.about__intro {
+    padding-block: clamp(3.5rem, 10vw, 8rem);
+    border-bottom: 1px solid var(--text);
+}
+
+.about__kicker {
+    margin-bottom: 1.5rem;
+    color: var(--hover);
+    font-weight: 600;
+}
+
+.about__intro h1 {
+    max-width: 18ch;
+    margin: 0;
+    font-size: clamp(2.25rem, 6.5vw, 5rem);
+    line-height: 1.08;
+}
+
+/* Peach marker under the word */
+.about__intro em {
+    font-style: normal;
+    background: linear-gradient(transparent 68%, var(--accent) 68%);
+}
+
+/* Title on the left, content on the right */
+.about__row {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+    padding-block: clamp(3rem, 7vw, 5rem);
+    border-bottom: 1px solid var(--border);
+}
+
+.about__row h2 {
+    position: sticky;
+    top: 100px;
+    align-self: start;
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.about__story p {
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+}
+
+.about__story p:first-child::first-letter {
+    float: left;
+    margin: 0.1em 0.12em 0 0;
+    color: var(--hover);
+    font-size: 3.4em;
+    font-weight: 700;
+    line-height: 0.85;
+}
+
+.about__story .about__fact {
+    margin: 2rem 0 0;
+    padding-left: 1.25rem;
+    border-left: 3px solid var(--primary);
+    color: var(--muted);
+}
+
+.about__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: principle;
+}
+
+.about__list li {
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    padding-block: 2rem;
+    border-top: 1px solid var(--border);
+    counter-increment: principle;
+}
+
+.about__list li:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.about__list li::before {
+    content: "0" counter(principle);
+    grid-row: span 2;
+    color: var(--secondary);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.about__list h3 {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.about__list p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.about__end {
+    padding-block: clamp(3rem, 8vw, 6rem);
+    text-align: center;
+}
+
+.about__end a {
+    color: var(--text);
+    border-bottom: 3px solid var(--primary);
+    font-size: clamp(1.75rem, 4.5vw, 3.25rem);
+    font-weight: 700;
+}
+
+.about__end a:hover {
+    color: var(--hover);
+    border-color: var(--accent);
+}
+
+@media (max-width: 767.98px) {
+    .about__row {
+        grid-template-columns: 1fr;
+    }
+
+    .about__row h2 {
+        position: static;
+    }
+}
