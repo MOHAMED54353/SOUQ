@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Slide, ToastContainer } from "react-toastify";
 import { AuthProvider } from "./context/AuthContext";
@@ -13,6 +13,9 @@ import Login from "./Pages/Login";
 import Cart from "./Pages/Cart";
 import Wishlist from "./Pages/Wishlist";
 import Profile from "./Pages/Profile";
+import Orders from "./Pages/Orders";
+import Checkout from "./Pages/Checkout";
+import OrderSuccess from "./Pages/OrderSuccess";
 
 import "./Css/Toast.css";
 
@@ -41,6 +44,11 @@ function App() {
             <Route path="/cart" element={<Cart />} />
             <Route path="/wishlist" element={<Wishlist />} />
             <Route path="/profile" element={<Profile />} />
+            <Route path="/orders" element={<Orders />} />
+            <Route path="/checkout" element={<Checkout />} />
+            <Route path="/order-success" element={<OrderSuccess />} />
+            {/* The payment page redirects back here */}
+            <Route path="/allorders" element={<Navigate to="/orders" replace />} />
           </Route>
         </Routes>
       </AuthProvider>
