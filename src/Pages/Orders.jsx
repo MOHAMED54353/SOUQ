@@ -114,8 +114,6 @@ const Orders = () => {
             </div>
         );
     }
-
-    // Newest first
     const sorted = [...orders].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
     return (
