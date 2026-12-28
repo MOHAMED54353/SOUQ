@@ -16,6 +16,7 @@ import Profile from "./Pages/Profile";
 import Orders from "./Pages/Orders";
 import Checkout from "./Pages/Checkout";
 import OrderSuccess from "./Pages/OrderSuccess";
+import ProductDetails from "./Pages/ProductDetails";
 
 import "./Css/Toast.css";
 
@@ -47,7 +48,9 @@ function App() {
             <Route path="/orders" element={<Orders />} />
             <Route path="/checkout" element={<Checkout />} />
             <Route path="/order-success" element={<OrderSuccess />} />
-            {/* The payment page redirects back here */}
+            <Route path="/products/:id" element={<ProductDetails />} />
+
+            {/*payment page redirects here */}
             <Route path="/allorders" element={<Navigate to="/orders" replace />} />
           </Route>
         </Routes>

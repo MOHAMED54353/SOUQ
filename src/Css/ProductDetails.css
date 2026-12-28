@@ -1,0 +1,28 @@
+.details__price {
+    margin-block: 1rem;
+    font-size: 1.75rem;
+}
+
+.details__description {
+    color: var(--muted);
+}
+
+.review-form {
+    margin-bottom: 2rem;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+}
+
+.review-form__star {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--secondary);
+}
+
+.review {
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--border);
+}
