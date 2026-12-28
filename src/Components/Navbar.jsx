@@ -13,7 +13,6 @@ const navLinks = [
     { to: "/new-arrivals", label: "New Arrivals" },
     { to: "/best-sellers", label: "Best Sellers" },
     { to: "/about", label: "About Us" },
-    { to: "/contact", label: "Contact" },
 ];
 
 const guestLinks = [
