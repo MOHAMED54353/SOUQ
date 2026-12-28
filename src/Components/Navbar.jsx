@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import { Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
+import { ChevronDown, Heart, LogIn, LogOut, Menu, Package, Search, ShoppingBag, User, UserPlus, X } from "lucide-react";
 import { toast } from "react-toastify";
 import { useAuth } from "../context/AuthContext";
 import { useCart, useWishlist } from "../hooks/useShopping";
+import "../Css/Navbar.css";
 
 const navLinks = [
     { to: "/", label: "Home" },
@@ -16,19 +17,19 @@ const navLinks = [
 ];
 
 const guestLinks = [
-    { to: "/login", label: "Login" },
-    { to: "/register", label: "Register" },
+    { to: "/login", label: "Login", Icon: LogIn },
+    { to: "/register", label: "Register", Icon: UserPlus },
 ];
 
 const userLinks = [
-    { to: "/profile", label: "My Profile" },
-    { to: "/orders", label: "My Orders" },
+    { to: "/profile", label: "My Profile", Icon: User },
+    { to: "/orders", label: "My Orders", Icon: Package },
 ];
 
 const iconClass = ({ isActive }) => `icon-btn${isActive ? " is-active" : ""}`;
 
 const Navbar = () => {
-    const [openPanel, setOpenPanel] = useState(null); // "menu" | "search" | "account" | null
+    const [openPanel, setOpenPanel] = useState(null);
     const [query, setQuery] = useState("");
     const headerRef = useRef(null);
     const navigate = useNavigate();
@@ -37,10 +38,10 @@ const Navbar = () => {
     const { count: wishlistCount } = useWishlist();
 
     const accountLinks = user ? userLinks : guestLinks;
+    const firstName = user?.name.split(" ")[0];
     const toggle = (panel) => setOpenPanel((current) => (current === panel ? null : panel));
     const close = () => setOpenPanel(null);
 
-    // Close any open panel on Escape or on a click outside the navbar
     useEffect(() => {
         const handleKey = (e) => e.key === "Escape" && setOpenPanel(null);
         const handlePointer = (e) => {
@@ -75,7 +76,6 @@ const Navbar = () => {
         <header
             ref={headerRef}
             className="site-navbar navbar navbar-expand-xl"
-            // Close panels after any link is clicked
             onClick={(e) => e.target.closest("a") && close()}
         >
             <div className="container">
@@ -89,13 +89,12 @@ const Navbar = () => {
                     <ul className="navbar-nav gap-xl-1 pt-3 pt-xl-0">
                         {navLinks.map(({ to, label }) => (
                             <li className="nav-item" key={to}>
-                                <NavLink to={to} end={to === "/"} className="nav-link px-2">
+                                <NavLink to={to} end={to === "/"} className="nav-link px-2 text-nowrap">
                                     {label}
                                 </NavLink>
                             </li>
                         ))}
 
-                        {/* Account links move into the menu on very small screens */}
                         {accountLinks.map(({ to, label }) => (
                             <li className="nav-item d-sm-none" key={to}>
                                 <NavLink to={to} className="nav-link px-2">{label}</NavLink>
@@ -135,25 +134,42 @@ const Navbar = () => {
                     <div className="position-relative d-none d-sm-block">
                         <button
                             type="button"
-                            className={`icon-btn${openPanel === "account" ? " is-active" : ""}`}
+                            className={user ? "account-btn" : `icon-btn${openPanel === "account" ? " is-active" : ""}`}
                             onClick={() => toggle("account")}
                             aria-label="Account"
                             aria-expanded={openPanel === "account"}
                         >
-                            <User size={18} />
+                            {user ? (
+                                <>
+                                    <span className="account-btn__avatar">{firstName.charAt(0).toUpperCase()}</span>
+                                    <span className="account-btn__name">Hi, {firstName}</span>
+                                    <ChevronDown size={15} />
+                                </>
+                            ) : (
+                                <User size={18} />
+                            )}
                         </button>
 
                         {openPanel === "account" && (
-                            <ul className="dropdown-menu dropdown-menu-end show mt-2" data-bs-popper="static">
-                                {user && <li><h6 className="dropdown-header">Hi, {user.name}</h6></li>}
-                                {accountLinks.map(({ to, label }) => (
+                            <ul className="dropdown-menu dropdown-menu-end show mt-2 account-menu" data-bs-popper="static">
+                                {user && (
+                                    <li className="account-menu__head">
+                                        <strong>{user.name}</strong>
+                                        <span>{user.email}</span>
+                                    </li>
+                                )}
+                                {accountLinks.map(({ to, label, Icon }) => (
                                     <li key={to}>
-                                        <Link to={to} className="dropdown-item">{label}</Link>
+                                        <Link to={to} className="dropdown-item">
+                                            <Icon size={17} />
+                                            {label}
+                                        </Link>
                                     </li>
                                 ))}
                                 {user && (
                                     <li>
                                         <button type="button" className="dropdown-item" onClick={handleLogout}>
+                                            <LogOut size={17} />
                                             Logout
                                         </button>
                                     </li>
@@ -173,9 +189,11 @@ const Navbar = () => {
                         {openPanel === "menu" ? <X size={18} /> : <Menu size={18} />}
                     </button>
                 </div>
+            </div>
 
-                {openPanel === "search" && (
-                    <form role="search" className="w-100 order-4 d-flex gap-2 pt-3" onSubmit={handleSearch}>
+            {openPanel === "search" && (
+                <div className="nav-search">
+                    <form role="search" className="container d-flex gap-2" onSubmit={handleSearch}>
                         <div className="search-box flex-grow-1">
                             <Search size={18} />
                             <input
@@ -190,8 +208,8 @@ const Navbar = () => {
                         </div>
                         <button type="submit" className="btn btn-primary">Search</button>
                     </form>
-                )}
-            </div>
+                </div>
+            )}
         </header>
     );
 };
