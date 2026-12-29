@@ -105,7 +105,7 @@ src/
 
 <div align="center">
 
-**Designed and developed by MEDO**, Frontend Developer
+**Designed and developed by Muhammed Elsayed**, Software Engineer
 
  If you like SOUQ, consider giving it a star.
 
