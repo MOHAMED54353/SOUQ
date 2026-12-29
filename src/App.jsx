@@ -18,6 +18,7 @@ import Checkout from "./Pages/Checkout";
 import OrderSuccess from "./Pages/OrderSuccess";
 import ProductDetails from "./Pages/ProductDetails";
 import ForgotPassword from "./Pages/ForgotPassword";
+import NotFound from "./Pages/NotFound";
 
 import "./Css/Toast.css";
 
@@ -51,6 +52,7 @@ function App() {
             <Route path="/order-success" element={<OrderSuccess />} />
             <Route path="/products/:id" element={<ProductDetails />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="*" element={<NotFound />} />
             {/*payment page redirects here */}
             <Route path="/allorders" element={<Navigate to="/orders" replace />} />
           </Route>
