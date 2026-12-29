@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🛍️ SOUQ
+#  SOUQ
 
 ### Everything you love, all in one place.
 
@@ -15,7 +15,7 @@
 
 ---
 
-## 🌿 About the Project
+##  About the Project
 
 **SOUQ** is more than a product grid. It is a complete shopping journey, from the first glance at the home page to the final order confirmation.
 
@@ -23,12 +23,12 @@ Built around a calm identity of **sage green, warm cream and soft peach**, SOUQ 
 
 ## 💎 Highlights
 
-- 🛒 **Complete shopping journey:** discover, search, save, add to cart and check out
-- 🎨 **Custom design system:** an original identity layered on top of Bootstrap
-- ⚡ **Smart data handling:** cached server state with TanStack Query
-- 🔐 **Secure user flows:** protected routes and password recovery
-- 📱 **Responsive by design:** layouts for desktop, tablet and mobile
-- 🧩 **Reusable architecture:** clear separation between pages, components and services
+-  **Complete shopping journey:** discover, search, save, add to cart and check out
+-  **Custom design system:** an original identity layered on top of Bootstrap
+-  **Smart data handling:** cached server state with TanStack Query
+-  **Secure user flows:** protected routes and password recovery
+-  **Responsive by design:** layouts for desktop, tablet and mobile
+-  **Reusable architecture:** clear separation between pages, components and services
 
 ## 📸 A Look Inside
 
@@ -40,31 +40,31 @@ Built around a calm identity of **sage green, warm cream and soft peach**, SOUQ 
 | :---: | :---: |
 | ![Product details page](screenshots/product.png) | ![Cart page](screenshots/cart.png) |
 
-## ✨ Features
+##  Features
 
-### 🏠 Discover
+###  Discover
 - Elegant home page with hero, categories, featured products and special offers
 - Animated announcement bar and brand marquee
 - Dedicated New Arrivals and Best Sellers listings
 
-### 🔎 Explore
+###  Explore
 - Search, filtering by category, brand and price, sorting and pagination
 - Product details with image gallery and customer reviews
 
-### 👤 Personalize
+###  Personalize
 - Sign up, log in and password reset
 - Profile management, password change and saved addresses
 - Wishlist and order history
 
-### 💳 Checkout
+###  Checkout
 - Full cart control: add, update, remove and clear
 - Cash on delivery or online payment
 
-### 🪄 Polish
+###  Polish
 - Thoughtful loading, empty and error states
 - Toast notifications and a custom 404 page
 
-## 🧰 Tech Stack
+##  Tech Stack
 
 | Area | Tools |
 | --- | --- |
@@ -75,7 +75,7 @@ Built around a calm identity of **sage green, warm cream and soft peach**, SOUQ 
 | UI | Bootstrap 5, custom CSS, Lucide icons, Swiper |
 | Feedback | React Toastify |
 
-## 🏗️ Architecture
+##  Architecture
 
 ```text
 src/
@@ -90,7 +90,7 @@ src/
 └── index.css     # Design tokens and global styles
 ```
 
-## 🎨 Design System
+##  Design System
 
 | Token | Name | Color |
 | --- | --- | --- |
@@ -107,6 +107,6 @@ src/
 
 **Designed and developed by MEDO**, Frontend Developer
 
-⭐ If you like SOUQ, consider giving it a star.
+ If you like SOUQ, consider giving it a star.
 
 </div>
