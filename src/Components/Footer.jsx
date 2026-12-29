@@ -31,11 +31,10 @@ const linkGroups = [
     },
 ];
 
-// Placeholders until the real contact details are available
 const contacts = [
-    { Icon: Mail, text: "Email address" },
-    { Icon: Phone, text: "Phone number" },
-    { Icon: MapPin, text: "Store address" },
+    { Icon: Mail, text: "Souq334@gmail.com" },
+    { Icon: Phone, text: "01044321689" },
+    { Icon: MapPin, text: "Online Store" },
 ];
 
 const Footer = () => {
