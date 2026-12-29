@@ -3,7 +3,6 @@ import { useQuery } from "@tanstack/react-query";
 import { getAllProducts } from "../api/productService";
 import "../Css/BrandMarquee.css";
 
-// Only brands that have products
 const getBrands = (products) => [
     ...new Map(products.filter((p) => p.brand).map((p) => [p.brand._id, p.brand])).values(),
 ];
@@ -35,7 +34,6 @@ const BrandMarquee = () => {
 
     return (
         <section className="brand-marquee" aria-label="Brands on SOUQ">
-            {/* Two copies make the loop seamless */}
             <BrandList brands={brands} />
             <BrandList brands={brands} isCopy />
         </section>
