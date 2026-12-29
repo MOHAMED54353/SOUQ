@@ -34,7 +34,7 @@ Built around a calm identity of **sage green, warm cream and soft peach**, SOUQ 
 
 | Home | Shop |
 | :---: | :---: |
-| ![Home page](/public/home.png) | ![Shop page](screenshots/shop.png) |
+| ![Home page](/public/home.png) | ![Shop page](/public/shop.png) |
 
 | Product Details | Cart |
 | :---: | :---: |
