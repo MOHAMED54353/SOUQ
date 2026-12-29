@@ -21,7 +21,7 @@
 
 Built around a calm identity of **sage green, warm cream and soft peach**, SOUQ puts products at the center and keeps everything else quiet. Every page shares one visual language, so the store feels like a single, considered brand.
 
-## 💎 Highlights
+##  Highlights
 
 -  **Complete shopping journey:** discover, search, save, add to cart and check out
 -  **Custom design system:** an original identity layered on top of Bootstrap
@@ -30,7 +30,7 @@ Built around a calm identity of **sage green, warm cream and soft peach**, SOUQ 
 -  **Responsive by design:** layouts for desktop, tablet and mobile
 -  **Reusable architecture:** clear separation between pages, components and services
 
-## 📸 A Look Inside
+##  A Look Inside
 
 | Home | Shop |
 | :---: | :---: |
