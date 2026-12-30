@@ -1,6 +1,5 @@
 .hero-home {
     position: relative;
-    isolation: isolate;
     overflow: hidden;
     padding-block: 3rem;
     background: linear-gradient(90deg, #e9eee5 0%, var(--background) 55%);
